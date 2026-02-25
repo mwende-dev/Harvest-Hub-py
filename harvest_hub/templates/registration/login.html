@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Harvest Hub</title>
+  {% load static %}
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+  body {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+  url('{% static "images/img 2.png" %}');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .header-section {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+  }
+
+  .logo-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #2E7D32;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+  font-size: 32px;
+  }
+
+  .header-section h1 {
+  font-size: 2.5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .header-section p {
+  font-size: 1.1em;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .login-container {
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 400px;
+  }
+
+  .welcome-text h3 {
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 600;
+  }
+
+  .welcome-text p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 0.95em;
+  }
+
+  .form-group label {
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8px;
+  }
+
+  .form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  font-size: 0.95em;
+  transition: border-color 0.3s;
+  }
+
+  .form-group input:focus {
+  border-color: #2E7D32;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+  }
+
+  .login-button {
+  background-color: #2E7D32;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-bottom: 20px;
+  }
+
+  .login-button:hover {
+  background-color: #1B5E20;
+  }
+
+  .demo-credentials {
+  background-color: #f0f8f0;
+  border-left: 4px solid #2E7D32;
+  padding: 15px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.9em;
+  color: #333;
+  margin-bottom: 20px;
+  }
+
+  .demo-credentials p {
+  margin: 5px 0;
+  }
+
+  .demo-credentials strong {
+  color: #2E7D32;
+  }
+
+  .error-message {
+  color: #dc3545;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f8d7da;
+  border-radius: 5px;
+  }
+
+  .footer-text {
+  text-align: center;
+  color: white;
+  margin-top: 30px;
+  font-size: 0.95em;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+  </style>
+</head>
+
+<body>
+  <div class="header-section">
+    <div class="logo-icon">
+      🥛
+    </div>
+    <h1>Harvest Hub</h1>
+    <p>Agricultural Management System</p>
+  </div>
+
+  <div class="login-container">
+    {% if form.non_field_errors %}
+    <div class="error-message">
+      {% for error in form.non_field_errors %}
+      <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="welcome-text">
+      <h3>Welcome Back</h3>
+      <p>Sign in to your account to continue</p>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="login-button">Sign In</button>
+    </form>
+
+    <div class="demo-credentials">
+      <p>username-admin <strong>password -password</strong></p>
+    </div>
+
+    <div class="registration-link text-center mt-3">
+      <p>Don't have an account? <a href="{% url 'registry_management:farmer_registration' %}"
+          class="text-white text-decoration-underline">Register as a farmer</a></p>
+    </div>
+  </div>
+
+  <div class="footer-text">
+    Secure access to your agricultural management platform
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
